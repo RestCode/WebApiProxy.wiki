@@ -54,4 +54,4 @@ using (var client = new PeopleClient())
 > Note: If the types are not found (or resolved) after build, simply give your project a restart or restart Visual Studio.
 
 it even has nice intellisense including documentation provided by the documentation provider:
-[Intellisense](http://1.bp.blogspot.com/-XYsDNZL8GKo/UtadDxCuJ7I/AAAAAAAAAmE/phfFsJ1WB4c/s1600/intellisense.png)
+![Intellisense](http://1.bp.blogspot.com/-XYsDNZL8GKo/UtadDxCuJ7I/AAAAAAAAAmE/phfFsJ1WB4c/s1600/intellisense.png)

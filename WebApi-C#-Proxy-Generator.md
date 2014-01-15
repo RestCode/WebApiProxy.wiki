@@ -43,10 +43,14 @@ public class PeopleController : ApiController
 ```
 can be used like this on the client-side:
 ```csharp
-            using (var client = new PeopleClient())
-            {
-                var response = await client.GetAsync("Fanie");
+using (var client = new PeopleClient())
+{
+    var response = await client.GetAsync("Fanie");
 
-                var people = await response.Content.ReadAsAsync<Person[]>();
-            }
+    var people = await response.Content.ReadAsAsync<Person[]>();
+}
 ```
+
+> Note: If the types are not found (or resolved) after build, simply give your project a restart or restart Visual Studio.
+
+it even has nice intellisense including documentation provided by the documentation provider:

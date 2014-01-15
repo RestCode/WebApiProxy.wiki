@@ -40,3 +40,9 @@ Simply reference the proxy endpoint provided inside your HTML and you're good to
 ```
 
 > This functionality was adopted from [ProxyApi](https://github.com/stevegreatrex/ProxyApi) - kudos to Stephen Greatrex :)
+
+#### Getting the service Metadata
+Invoke the service on its proxy endpoint `api/proxies` with the request header `X-Proxy-Type` as "metadata" and the service metadata including documentation will be in the response.
+
+#### Excluding controllers
+You can exclude your controllers by simply decorating them with the `ExcludeProxy` attribute

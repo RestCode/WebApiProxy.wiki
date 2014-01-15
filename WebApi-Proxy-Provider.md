@@ -39,3 +39,4 @@ Simply reference the proxy endpoint provided inside your HTML and you're good to
 <script src="/api/proxies" type="text/javascript"></script>
 ```
 
+> This functionality was adopted from [ProxyApi](https://github.com/stevegreatrex/ProxyApi) - kudos to Stephen Greatrex :)

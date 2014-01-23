@@ -50,6 +50,9 @@ using (var client = new PeopleClient())
     var people = await response.Content.ReadAsAsync<Person[]>();
 }
 ```
+#### Code snippet
+Use the `webapiproxy` code snippet to quickly create the code structure above. Just type "webapiproxy" followed by the `TAB` key.
+
 
 > Note: If the types are not found (or resolved) after build, simply give your project a restart or restart Visual Studio.
 

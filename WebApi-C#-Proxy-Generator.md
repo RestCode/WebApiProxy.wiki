@@ -18,6 +18,7 @@ The C# proxy code will be generated every time you re-build the project and is b
        endpoint="http://myservice.net/api/proxies" 
        namespace="WebApi.Proxies" />
 ```
+> Note: If the compiled code does not appear after a build, you might find the .cs file in the $Solution/obj/Debug folder (assuming you are building in Debug mode).
 
 The `name` and `endpoint` properties are mandatory and provides the generator the name of the proxy and the URI of the metadata endpoint. The `clientSuffix` and `namespace` properties are optional and allows you to customize the code generation by specifying a suffix for the client (default is "Client" and namespace for the the code (default is "WebApi.Proxies").
 

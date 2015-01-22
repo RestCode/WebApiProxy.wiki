@@ -1,3 +1,4 @@
+## Getting started
 ### Install via NuGet
 Extend your ASP.NET Web API service by installing this package from NuGet:
 ```csharp
@@ -6,8 +7,22 @@ Install-Package WebApiProxy
 
 > Note: This package requires the core libraries of ASP.NET Web API (version 5 or higher)
 
+### Register proxy endpoint
+You need to explicitly register the proxy endpoint route. You can do this by using the `RegisterProxyRoutes` extension method that extends `HttpConfiguration`:
+```csharp
+config.RegisterProxyRoutes();
+```
+
+> Note: Make sure to include the `WebApiProxy.Server` namespace
+
+This will register your service with an additional endpoint with the default address as `/api/proxies'. It is also possible to specify a custom address by passing the `routeTemplate` parameter:
+
+```csharp
+config.RegisterProxyRoutes("$metadata");
+```
+
 ### Usage
-This extension provides a proxy endpoint in your service as `/api/proxies` that serves JavaScript and service metadata.
+This extension provides a proxy endpoint in your service (with `/api/proxies` as the default) that serves JavaScript and service metadata.
 
 Given a Person API on the server:
 ```csharp

@@ -9,14 +9,17 @@ Install-Package WebApiProxy.CSharp
 > Note: This package requires the libraries of ASP.NET Web API Client (version 5 or higher)
 
 ### Usage
-The C# proxy code will be generated every time you re-build the project and is based on specific configuration in the `WebApiProxy.config` file:
+> Note: The automatic generation of code upon project build is now completely opt-in. You need to explicitly specify if you want the proxy to be generated on every build.
+
+The C# proxy code will be generated every time you re-build the project (only if you explicitly specified `generateOnBuild="true"`) and is based on specific configuration in the `WebApiProxy.config` file:
 
 ```xml
-<?xml version="1.0" encoding="utf-8" ?>
 <proxy name="MyWebApiProxy" 
        clientSuffix="Client" 
        endpoint="http://myservice.net/api/proxies" 
-       namespace="WebApi.Proxies" />
+       namespace="WebApi.Proxies"
+       generateOnBuild="true"
+/>
 ```
 > Note: If the compiled code does not appear after a build, you might find the .cs file in the $MySolution\obj\Debug folder (assuming you are building in Debug mode).
 

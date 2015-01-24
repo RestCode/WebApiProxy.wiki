@@ -6,26 +6,29 @@ Install this package from NuGet:
 Install-Package WebApiProxy.CSharp
 ```
 
-> Note: This package requires the libraries of ASP.NET Web API Client (version 5 or higher)
+> Note: This package requires the libraries of ASP.NET Web API Client (version 5.2 or higher)
 
-### Usage
+### Generation
 > Note: The automatic generation of code upon project build is now completely opt-in. You need to explicitly specify if you want the proxy to be generated on every build.
 
 The C# proxy code will be generated every time you re-build the project (only if you explicitly specified `generateOnBuild="true"`) and is based on specific configuration in the `WebApiProxy.config` file:
 
 ```xml
-<proxy name="MyWebApiProxy" 
-       clientSuffix="Client" 
-       endpoint="http://myservice.net/api/proxies" 
-       namespace="WebApi.Proxies"
-       generateOnBuild="true"
-/>
+<proxy endpoint="http://myservice.net/api/proxies" />
 ```
-> Note: If the compiled code does not appear after a build, you might find the .cs file in the $MySolution\obj\Debug folder (assuming you are building in Debug mode).
 
-The `name` and `endpoint` properties are mandatory and provides the generator the name of the proxy and the URI of the metadata endpoint. The `clientSuffix` and `namespace` properties are optional and allows you to customize the code generation by specifying a suffix for the client (default is "Client" and namespace for the the code (default is "WebApi.Proxies").
+The `endpoint` property is mandatory and provides the generator the URI of the metadata endpoint. [See the WebApiProxy Configuration File](https://github.com/faniereynders/WebApiProxy/wiki/WebApiProxy-Configuration-File) page to read more on the config file.
 
 > Note: The generated code is cached to avoid compilation errors if the service isn't reachable at that time
+
+#### Proxy generation using the Nuget Package Manager Console
+You can also generate proxy code on demand by using the Nuget Package Manager Console. Simply run the commandlet:
+
+```powershell
+WebApiProxy-Generate-CSharp
+```
+
+### Usage
 
 Given a PeopleController on the service-side:
 ```csharp

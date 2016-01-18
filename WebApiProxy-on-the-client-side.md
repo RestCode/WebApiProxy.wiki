@@ -3,12 +3,19 @@ This extension provides a proxy endpoint in your service (with `/api/proxies` as
 
 The following examples will assume a Person API on the server:
 ```csharp
+public class Person {
+    public int Id { get; set; }
+    public string Name { get; set; }
+}
+
 public class PeopleController : ApiController
 {
     public Person[] Get() {
+        ...
     }
 
     public Person Get(int id) {
+        ...
     }
 }
 ```
@@ -25,7 +32,7 @@ $.proxies.person.get()
     //do something with people
 });
 
-$.proxies.person.get(2)
+$.proxies.person.get(2)          //get person with id = 2
   .done(function(person) {
     //do something with person
 });
@@ -57,7 +64,7 @@ The `endpoint` property is mandatory and provides the generator the URI of the m
 
 > Note: The generated code is cached to avoid compilation errors if the service isn't reachable at that time
 
-##### Proxy generation using the Nuget Package Manager Console
+##### On-demand generation using the Nuget Package Manager Console
 You can also generate proxy code on demand by using the Nuget Package Manager Console. Simply run the commandlet:
 
 ```powershell
@@ -71,7 +78,7 @@ After the code generation it can be used like:
 ```csharp
 using (var client = new PeopleClient())
 {
-    var response = await client.GetAsync("Fanie");
+    var response = await client.GetAsync(2); //get person with id = 2
 
     var people = await response.Content.ReadAsAsync<Person[]>();
 }

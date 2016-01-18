@@ -1,6 +1,11 @@
 **Getting started**
-- [Server side](server-side)
+- Server side
+  - [ASP.NET Web API](server-asp-net-webapi)
+  - [API definition](api-definition)
 - [Client side](client-side)
+  - [JQuery client](client-jquery)
+  - [C# client](client-csharp)
+
 
 **General**
 - [Labels used](labels)

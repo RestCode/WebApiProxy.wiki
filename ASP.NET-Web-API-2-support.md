@@ -14,7 +14,7 @@ config.RegisterProxyRoutes();
 
 > Note: Make sure to include the `WebApiProxy.Server` namespace
 
-This will register your service with an additional endpoint with the default address as `/api/proxies'. It is also possible to specify a custom address by passing the `routeTemplate` parameter:
+This will register your service with an additional endpoint with the default address as `/api/proxies`. It is also possible to specify a custom address by passing the `routeTemplate` parameter:
 
 ```csharp
 config.RegisterProxyRoutes("$metadata");

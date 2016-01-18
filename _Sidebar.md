@@ -8,8 +8,8 @@
 
 
 **General**
-- [Labels used](labels)
-- [Contributing guidelines](contributing)
+- [Labels used](labels-used)
+- [Contributing guidelines](contributing-guidelines)
 - [Roadmap](roadmap)
 
 

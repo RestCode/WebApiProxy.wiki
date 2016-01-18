@@ -1,6 +1,6 @@
 **Getting started**
 - Server side
-  - [ASP.NET Web API](server-asp-net-webapi)
+  - [ASP.NET Web API](ASP.NET-Web-API-2-support)
   - [API definition](api-definition)
 - [Client side](client-side)
   - [JQuery client](client-jquery)
